@@ -4,7 +4,7 @@
  * - Navegación: red primero (siempre la última versión) con respaldo en caché.
  * - Estáticos locales: stale-while-revalidate.
  * Para publicar una nueva versión, incrementar VERSION. */
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.2';
 const SHELL_CACHE = `convolab-shell-${VERSION}`;
 const CDN_CACHE = 'convolab-cdn-v1';
 
