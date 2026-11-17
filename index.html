@@ -1458,7 +1458,16 @@
         <div class="card p-4 mb-3">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h2 class="h5 mb-0">Desafíos</h2>
-            <span class="badge text-bg-primary" id="chScore">0 / 0</span>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge text-bg-primary" id="chScore">0 / 0</span>
+              <button
+                class="btn btn-sm btn-outline-secondary"
+                id="chReset"
+                title="Borrar el progreso y volver a hacer los desafíos"
+              >
+                Reiniciar desafíos
+              </button>
+            </div>
           </div>
           <div class="progress" style="height: 0.7rem">
             <div
@@ -1471,6 +1480,41 @@
         <div class="row g-3" id="chList"></div>
       </section>
     </main>
+
+    <div
+      class="modal fade"
+      id="chResetModal"
+      tabindex="-1"
+      aria-labelledby="chResetTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content ch-reset-modal">
+          <div class="modal-body text-center p-4">
+            <div class="ch-reset-icon mx-auto mb-3" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </div>
+            <h2 class="h5 mb-2" id="chResetTitle">¿Reiniciar los desafíos?</h2>
+            <p class="text-body-secondary mb-1">
+              Vas a perder el progreso actual:
+              <b id="chResetCount">0 resueltos</b> y las pistas usadas.
+            </p>
+            <p class="small text-body-secondary mb-4">Esta acción no se puede deshacer.</p>
+            <div class="d-flex gap-2 justify-content-center">
+              <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">
+                Cancelar
+              </button>
+              <button type="button" class="btn btn-danger px-4" id="chResetConfirm">
+                Sí, reiniciar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <nav
       class="bottom-nav d-md-none"

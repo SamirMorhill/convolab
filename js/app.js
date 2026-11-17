@@ -817,4 +817,14 @@ function renderChallenges() {
     const i = +b.dataset.hint; chState['h' + i] = (chState['h' + i] || 0) + 1; saveCh(); renderChallenges();
   });
 }
+$('chReset').onclick = () => {
+  const n = CHALLENGES.filter((_, i) => chState[i]).length;
+  $('chResetCount').textContent = `${n} de ${CHALLENGES.length} resueltos`;
+  bootstrap.Modal.getOrCreateInstance($('chResetModal')).show();
+};
+$('chResetConfirm').onclick = () => {
+  Object.keys(chState).forEach(k => delete chState[k]);
+  saveCh(); renderChallenges();
+  bootstrap.Modal.getOrCreateInstance($('chResetModal')).hide();
+};
 renderChallenges();
